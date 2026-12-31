@@ -1,0 +1,33 @@
+{
+    "name":  "friends",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "packageManager":  "pnpm@12.31.0",
+    "engines":  {
+                    "node":  "\u003e=22.12.0",
+                    "pnpm":  "\u003e=10.28.0"
+                },
+    "scripts":  {
+                    "build":  "pnpm --filter @friends/web run build",
+                    "typecheck":  "pnpm --filter @friends/server run typecheck \u0026\u0026 pnpm --filter @friends/web run typecheck",
+                    "check:env":  "node scripts/check-env.mjs",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest",
+                    "dev":  "node scripts/development/manager.mjs start",
+                    "start":  "node scripts/development/manager.mjs start",
+                    "stop":  "node scripts/development/manager.mjs stop",
+                    "restart":  "node scripts/development/manager.mjs restart",
+                    "status":  "node scripts/development/manager.mjs status",
+                    "logs":  "node scripts/development/manager.mjs logs"
+                },
+    "devDependencies":  {
+                            "@playwright/test":  "^1.66.1",
+                            "@testing-library/jest-dom":  "^8.0.0",
+                            "@testing-library/react":  "^16.3.3",
+                            "@types/node":  "26.6.12",
+                            "jsdom":  "^31.3.0",
+                            "typescript":  "6.0.3",
+                            "vitest":  "^5.1.2"
+                        }
+}

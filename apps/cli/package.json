@@ -1,0 +1,14 @@
+{
+    "private":  true,
+    "name":  "@friends/cli",
+    "version":  "0.1.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "tsx src/index.ts",
+                    "typecheck":  "tsc --noEmit -p tsconfig.json"
+                },
+    "devDependencies":  {
+                            "tsx":  "4.23.18",
+                            "@types/node":  "26.6.12"
+                        }
+}
