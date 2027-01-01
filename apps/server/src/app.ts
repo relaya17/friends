@@ -10,12 +10,12 @@ import { adminRouter } from "./routes/admin.js";
 
 export const app: Express = express();
 
-app.use("/api/v1/admin", adminRouter);
 app.disable("x-powered-by");
 app.use(requestIdMiddleware);
 app.use(securityHeaders);
 app.use(express.json({ limit: "1mb" }));
 
+app.use("/api/v1/admin", adminRouter);
 app.use("/api/v1", healthRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/families", familiesRouter);
