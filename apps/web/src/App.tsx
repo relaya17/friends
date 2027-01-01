@@ -1,5 +1,6 @@
-﻿
+
 import { useEffect, useState } from "react";
+import AuthDialog from "./AuthDialog";
 import {
   Box,
   Button,
@@ -32,22 +33,22 @@ const translations = {
     exploreTitle: "A world of little adventures",
     exploreText: "Choose a moment. Find something wonderful.",
     categories: [
-      ["🎵", "Music & Songs", "Sing, move and discover joyful melodies."],
-      ["🎬", "Videos", "Colorful animated moments and gentle adventures."],
-      ["📖", "Musical Stories", "Little stories filled with sounds and imagination."],
-      ["🧩", "Little Games", "Simple playful activities made for tiny hands."],
-      ["🌙", "Sleep & Relax", "Gentle sounds and calming bedtime music."],
-      ["🎹", "Play & Create", "Explore sounds, rhythm and first musical notes."]
+      ["??", "Music & Songs", "Sing, move and discover joyful melodies."],
+      ["??", "Videos", "Colorful animated moments and gentle adventures."],
+      ["??", "Musical Stories", "Little stories filled with sounds and imagination."],
+      ["??", "Little Games", "Simple playful activities made for tiny hands."],
+      ["??", "Sleep & Relax", "Gentle sounds and calming bedtime music."],
+      ["??", "Play & Create", "Explore sounds, rhythm and first musical notes."]
     ],
     discover: "Discover",
     whyTitle: "A happy place to grow and explore",
     whyText:
       "FRIENDS brings music, imagination and discovery together in one welcoming place for little ones and their families.",
     features: [
-      ["💛", "Made for ages 0–3", "Content designed around the earliest years."],
-      ["👨‍👩‍👧", "Parent-centered", "Parents manage accounts and child profiles."],
-      ["🌍", "A world without borders", "A platform designed for languages and families around the world."],
-      ["🔒", "Privacy matters", "Child safety and privacy are part of the foundation."]
+      ["??", "Made for ages 0–3", "Content designed around the earliest years."],
+      ["????????", "Parent-centered", "Parents manage accounts and child profiles."],
+      ["??", "A world without borders", "A platform designed for languages and families around the world."],
+      ["??", "Privacy matters", "Child safety and privacy are part of the foundation."]
     ],
     parentTitle: "Their little world. Your peace of mind.",
     parentText:
@@ -82,22 +83,22 @@ const translations = {
     exploreTitle: "עולם של הרפתקאות קטנות",
     exploreText: "בחרו רגע קטן וגלו משהו נפלא.",
     categories: [
-      ["🎵", "מוזיקה ושירים", "שירים שמחים, מנגינות וקצב."],
-      ["🎬", "סרטונים", "רגעים מונפשים צבעוניים והרפתקאות עדינות."],
-      ["📖", "סיפורים מוזיקליים", "סיפורים קטנים מלאים בצלילים ודמיון."],
-      ["🧩", "משחקים לקטנטנים", "פעילויות משחק פשוטות לידיים קטנות."],
-      ["🌙", "שינה ורוגע", "צלילים נעימים ומוזיקה מרגיעה לפני השינה."],
-      ["🎹", "מנגנים ויוצרים", "מגלים צלילים, קצב ותווים ראשונים."]
+      ["??", "מוזיקה ושירים", "שירים שמחים, מנגינות וקצב."],
+      ["??", "סרטונים", "רגעים מונפשים צבעוניים והרפתקאות עדינות."],
+      ["??", "סיפורים מוזיקליים", "סיפורים קטנים מלאים בצלילים ודמיון."],
+      ["??", "משחקים לקטנטנים", "פעילויות משחק פשוטות לידיים קטנות."],
+      ["??", "שינה ורוגע", "צלילים נעימים ומוזיקה מרגיעה לפני השינה."],
+      ["??", "מנגנים ויוצרים", "מגלים צלילים, קצב ותווים ראשונים."]
     ],
     discover: "לגלות",
     whyTitle: "מקום שמח לגדול ולגלות",
     whyText:
       "FRIENDS מחברת מוזיקה, דמיון וגילוי במקום אחד, עבור הקטנטנים והמשפחות שלהם.",
     features: [
-      ["💛", "מותאם לגילאי 0–3", "תוכן שנוצר מתוך מחשבה על שנות החיים הראשונות."],
-      ["👨‍👩‍👧", "ההורים במרכז", "ההורים מנהלים את החשבון ואת פרופילי הילדים."],
-      ["🌍", "עולם ללא גבולות", "פלטפורמה שנבנית עבור שפות ומשפחות בכל העולם."],
-      ["🔒", "פרטיות חשובה", "בטיחות ילדים ופרטיות הן חלק מהיסודות שלנו."]
+      ["??", "מותאם לגילאי 0–3", "תוכן שנוצר מתוך מחשבה על שנות החיים הראשונות."],
+      ["????????", "ההורים במרכז", "ההורים מנהלים את החשבון ואת פרופילי הילדים."],
+      ["??", "עולם ללא גבולות", "פלטפורמה שנבנית עבור שפות ומשפחות בכל העולם."],
+      ["??", "פרטיות חשובה", "בטיחות ילדים ופרטיות הן חלק מהיסודות שלנו."]
     ],
     parentTitle: "העולם הקטן שלהם. השקט הנפשי שלכם.",
     parentText:
@@ -131,6 +132,7 @@ const categoryLinks = [
 export default function App() {
   const [language, setLanguage] = useState<Language>("en");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
 
   const isHebrew = language === "he";
   const t = translations[language];
@@ -162,6 +164,7 @@ export default function App() {
         fontFamily: "Arial, sans-serif"
       }}
     >
+      <AuthDialog open={authOpen} onClose={() => setAuthOpen(false)} language={language} />
       <Box
         component="header"
         sx={{
@@ -234,7 +237,7 @@ export default function App() {
               </Button>
 
               <Button
-                href="#parents"
+                onClick={() => setAuthOpen(true)}
                 variant="outlined"
                 sx={{
                   display: { xs: "none", sm: "inline-flex" },
@@ -252,7 +255,7 @@ export default function App() {
                 onClick={() => setMobileOpen(true)}
                 sx={{ display: { xs: "inline-flex", md: "none" } }}
               >
-                <span style={{ fontSize: 25 }}>☰</span>
+                <span style={{ fontSize: 25 }}>?</span>
               </IconButton>
             </Stack>
           </Stack>
@@ -281,7 +284,7 @@ export default function App() {
             >
               FRIENDS
             </Typography>
-            <Button onClick={closeMenu}>{t.close} ✕</Button>
+            <Button onClick={closeMenu}>{t.close} ?</Button>
           </Stack>
           <Divider sx={{ my: 2 }} />
           <Stack spacing={1}>
@@ -295,7 +298,7 @@ export default function App() {
                 {link.label}
               </Button>
             ))}
-            <Button href="#parents" onClick={closeMenu}>
+            <Button onClick={() => { closeMenu(); setAuthOpen(true); }}>
               {t.login}
             </Button>
           </Stack>
@@ -387,7 +390,7 @@ export default function App() {
                     "&:hover": { bgcolor: "#5D449C" }
                   }}
                 >
-                  {t.explore} →
+                  {t.explore} ?
                 </Button>
               </Stack>
               <Typography sx={{ mt: 3, color: "#9B92A7", fontSize: 13 }}>
@@ -423,13 +426,13 @@ export default function App() {
                     transform: "rotate(7deg)"
                   }}
                 >
-                  🐻
+                  ??
                 </Typography>
               </Box>
-              <Box sx={{ position: "absolute", top: "8%", left: "12%", fontSize: 45 }}>⭐</Box>
-              <Box sx={{ position: "absolute", bottom: "9%", right: "9%", fontSize: 48 }}>🎵</Box>
-              <Box sx={{ position: "absolute", top: "18%", right: "7%", fontSize: 35 }}>☁️</Box>
-              <Box sx={{ position: "absolute", bottom: "14%", left: "12%", fontSize: 37 }}>🌈</Box>
+              <Box sx={{ position: "absolute", top: "8%", left: "12%", fontSize: 45 }}>?</Box>
+              <Box sx={{ position: "absolute", bottom: "9%", right: "9%", fontSize: 48 }}>??</Box>
+              <Box sx={{ position: "absolute", top: "18%", right: "7%", fontSize: 35 }}>??</Box>
+              <Box sx={{ position: "absolute", bottom: "14%", left: "12%", fontSize: 37 }}>??</Box>
             </Box>
           </Box>
         </Container>
@@ -517,7 +520,7 @@ export default function App() {
                       {item[2]}
                     </Typography>
                     <Button href={categoryLinks[index]} sx={{ mt: 2, px: 0, fontWeight: 800 }}>
-                      {t.discover} →
+                      {t.discover} ?
                     </Button>
                   </CardContent>
                 </Card>
@@ -665,7 +668,7 @@ export default function App() {
                 fontWeight: 800
               }}
             >
-              {t.ctaButton} →
+              {t.ctaButton} ?
             </Button>
           </Box>
         </Container>

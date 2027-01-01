@@ -1,18 +1,29 @@
-{
+﻿{
     "name":  "@friends/server",
     "version":  "0.1.0",
     "private":  true,
     "type":  "module",
     "scripts":  {
                     "dev":  "tsx watch src/index.ts",
-                    "typecheck":  "tsc --noEmit -p tsconfig.json"
+                    "typecheck":  "tsc --noEmit -p tsconfig.json",
+                    "db:generate":  "drizzle-kit generate --config=drizzle.config.ts",
+                    "db:migrate":  "drizzle-kit migrate --config=drizzle.config.ts",
+                    "build":  "tsc -p tsconfig.json --rootDir src --outDir dist --noEmit false"
                 },
     "dependencies":  {
+                         "@friends/gateway":  "workspace:*",
+                         "@friends/parental-controls":  "workspace:*",
+                         "dotenv":  "^18.0.10",
+                         "drizzle-orm":  "^0.45.4",
                          "express":  "5.3.0",
-                         "@friends/gateway":  "workspace:*"
+                         "firebase-admin":  "^14.7.0",
+                         "pg":  "^8.23.1",
+                         "zod":  "^4.6.7"
                      },
     "devDependencies":  {
                             "@types/express":  "5.0.6",
+                            "@types/pg":  "^8.23.1",
+                            "drizzle-kit":  "^0.31.11",
                             "tsx":  "4.23.18"
                         }
 }

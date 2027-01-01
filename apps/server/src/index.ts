@@ -1,36 +1,33 @@
-import express from "express";
-import { GatewayRouter } from "@friends/gateway";
+import { app } from "./app.js";
+import { env } from "./config/env.js";
+import { closeDatabase } from "./db/client.js";
 
-const app = express();
-const port = 3001;
+const server = app.listen(env.PORT, env.HOST, () => {
+  console.log(`FRIENDS API listening on http://${env.HOST}:${env.PORT}`);
+});
 
-app.use(express.json());
+let shuttingDown = false;
 
-const gateway = new GatewayRouter();
+async function shutdown(signal: string): Promise<void> {
+  if (shuttingDown) return;
+  shuttingDown = true;
 
-gateway.register({
-  method: "GET",
-  path: "/api/health",
-  access: "public",
-  handler: () => ({
-    statusCode: 200,
-    body: {
-      status: "ok",
-      service: "FRIENDS API"
+  console.log(`${signal} received. Shutting down FRIENDS API.`);
+
+  server.close(async (error: Error | undefined) => {
+    try {
+      await closeDatabase();
+    } catch (closeError) {
+      console.error("Database shutdown failed:", closeError);
+      process.exitCode = 1;
     }
-  })
-});
 
-app.get("/api/health", async (_request, response) => {
-  const result = await gateway.dispatch({
-    method: "GET",
-    path: "/api/health",
-    identity: null
+    if (error) {
+      console.error("HTTP server shutdown failed:", error);
+      process.exitCode = 1;
+    }
   });
+}
 
-  response.status(result.statusCode).json(result.body);
-});
-
-app.listen(port, "127.0.0.1", () => {
-  console.log(`FRIENDS API listening on http://127.0.0.1:${port}`);
-});
+process.on("SIGINT", () => void shutdown("SIGINT"));
+process.on("SIGTERM", () => void shutdown("SIGTERM"));
