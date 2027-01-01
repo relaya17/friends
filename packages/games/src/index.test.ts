@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   canStartGameForAge,
   canTransitionGameSession,
+  completeGameActivity,
+  createGameRuntime,
   isAvailableForPlay,
   isValidGameItem,
   isValidGameSessionRequest,
+  transitionGameRuntime,
   type GameItem,
   type GameSessionRequest
 } from "./index.js";
@@ -89,5 +92,53 @@ describe("Games contracts", () => {
 
   it("does not allow completed games to restart", () => {
     expect(canTransitionGameSession("completed", "playing")).toBe(false);
+  });
+
+  it("creates a runtime only for a valid, age-appropriate published game", () => {
+    const runtime = createGameRuntime(request, game);
+
+    expect(runtime).toMatchObject({
+      sessionId: request.sessionId,
+      gameId: game.id,
+      status: "requested",
+      childAgeGroup: request.childAgeGroup,
+      locale: request.locale,
+      completedActivityIds: []
+    });
+
+    expect(() =>
+      createGameRuntime(request, { ...game, status: "draft" })
+    ).toThrow("GAME_NOT_AVAILABLE_FOR_AGE");
+    expect(() =>
+      createGameRuntime({ ...request, gameId: "another-game" }, game)
+    ).toThrow("GAME_SESSION_ID_MISMATCH");
+  });
+
+  it("transitions runtime state using the existing lifecycle rules", () => {
+    const requested = createGameRuntime(request, game);
+    const ready = transitionGameRuntime(requested, "ready");
+    const playing = transitionGameRuntime(ready, "playing");
+
+    expect(playing.status).toBe("playing");
+    expect(() => transitionGameRuntime(playing, "requested"))
+      .toThrow("INVALID_GAME_SESSION_TRANSITION:playing:requested");
+  });
+
+  it("records unique activities only while a game is playing", () => {
+    const playing = transitionGameRuntime(
+      transitionGameRuntime(createGameRuntime(request, game), "ready"),
+      "playing"
+    );
+    const first = completeGameActivity(playing, " touch-star ");
+    const duplicate = completeGameActivity(first, "touch-star");
+
+    expect(first.completedActivityIds).toEqual(["touch-star"]);
+    expect(duplicate).toBe(first);
+    expect(() => completeGameActivity(playing, " ")).toThrow(
+      "INVALID_GAME_ACTIVITY_ID"
+    );
+    expect(() =>
+      completeGameActivity(createGameRuntime(request, game), "touch-star")
+    ).toThrow("GAME_SESSION_NOT_PLAYING");
   });
 });

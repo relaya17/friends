@@ -63,6 +63,77 @@ export interface GameSession {
   readonly startedAt: Date;
 }
 
+export interface GameRuntimeState extends GameSession {
+  readonly childAgeGroup: AgeGroup;
+  readonly locale: string;
+  readonly completedActivityIds: readonly string[];
+}
+
+export function createGameRuntime(
+  request: GameSessionRequest,
+  game: GameItem
+): GameRuntimeState {
+  if (!isValidGameSessionRequest(request)) {
+    throw new Error("INVALID_GAME_SESSION_REQUEST");
+  }
+
+  if (request.gameId !== game.id) {
+    throw new Error("GAME_SESSION_ID_MISMATCH");
+  }
+
+  if (!canStartGameForAge(game, request.childAgeGroup)) {
+    throw new Error("GAME_NOT_AVAILABLE_FOR_AGE");
+  }
+
+  return {
+    sessionId: request.sessionId,
+    gameId: request.gameId,
+    status: "requested",
+    startedAt: request.requestedAt,
+    childAgeGroup: request.childAgeGroup,
+    locale: request.locale,
+    completedActivityIds: []
+  };
+}
+
+export function transitionGameRuntime(
+  state: GameRuntimeState,
+  next: GameSessionStatus
+): GameRuntimeState {
+  if (!canTransitionGameSession(state.status, next)) {
+    throw new Error(`INVALID_GAME_SESSION_TRANSITION:${state.status}:${next}`);
+  }
+
+  return { ...state, status: next };
+}
+
+export function completeGameActivity(
+  state: GameRuntimeState,
+  activityId: string
+): GameRuntimeState {
+  const normalizedActivityId = activityId.trim();
+
+  if (state.status !== "playing") {
+    throw new Error("GAME_SESSION_NOT_PLAYING");
+  }
+
+  if (!normalizedActivityId) {
+    throw new Error("INVALID_GAME_ACTIVITY_ID");
+  }
+
+  if (state.completedActivityIds.includes(normalizedActivityId)) {
+    return state;
+  }
+
+  return {
+    ...state,
+    completedActivityIds: [
+      ...state.completedActivityIds,
+      normalizedActivityId
+    ]
+  };
+}
+
 export function isValidGameItem(game: GameItem): boolean {
   return (
     game.id.trim().length > 0 &&

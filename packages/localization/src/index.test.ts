@@ -39,6 +39,7 @@ describe("Localization", () => {
     expect(isSupportedLocale("en")).toBe(true);
     expect(isSupportedLocale("he")).toBe(true);
     expect(isSupportedLocale("ar")).toBe(true);
+    expect(isSupportedLocale("he-IL")).toBe(false);
     expect(isSupportedLocale("fr")).toBe(false);
   });
 

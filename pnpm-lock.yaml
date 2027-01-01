@@ -389,17 +389,35 @@ importers:
 
   apps/web:
     dependencies:
+      '@emotion/cache':
+        specifier: 11.14.0
+        version: 11.14.0
       '@emotion/react':
         specifier: 11.14.0
         version: 11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
       '@emotion/styled':
         specifier: 11.14.1
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
+      '@friends/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@friends/games':
+        specifier: workspace:*
+        version: link:../../packages/games
+      '@friends/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@friends/parental-controls':
+        specifier: workspace:*
+        version: link:../../packages/parental-controls
       '@mui/material':
         specifier: 9.6.0
         version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mui/stylis-plugin-rtl':
+        specifier: 9.6.0
+        version: 9.6.0(stylis@4.4.0)
       firebase:
-        specifier: ^13.5.1
+        specifier: 13.5.1
         version: 13.5.1(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
       react:
         specifier: 19.3.1
@@ -407,6 +425,9 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      stylis:
+        specifier: 4.4.0
+        version: 4.4.0
     devDependencies:
       '@types/react':
         specifier: 19.3.4
@@ -414,6 +435,9 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
+      '@types/stylis':
+        specifier: 4.2.7
+        version: 4.2.7
       '@vitejs/plugin-react':
         specifier: 6.4.0
         version: 6.4.0(babel-plugin-react-compiler@1.0.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.18))
@@ -2050,6 +2074,11 @@ packages:
       '@emotion/styled':
         optional: true
 
+  '@mui/stylis-plugin-rtl@9.6.0':
+    resolution: {integrity: sha512-EiWi057GnKNPUiBWj+beLjwbQvK5niEYalGt9kFkxbKG4durhxRvngDldEaziml5gsIrogvNeM3o5fknt2ex2g==}
+    peerDependencies:
+      stylis: 4.x
+
   '@mui/system@9.6.0':
     resolution: {integrity: sha512-V9nSndKLviFEExixSpxFDHSXi0zWmG3aaZaeIw57cM9kOMB+89dmfhpuH6EDa2oNNGNiX5mdZW1FVsUeBWaMbw==}
     peerDependencies:
@@ -2791,6 +2820,9 @@ packages:
   '@types/source-map@0.5.2':
     resolution: {integrity: sha512-++w4WmMbk3dS3UeHGzAG+xJOSz5Xqtjys/TBkqG3qp3SeWE7Wwezqe5eB7B51cxUyh4PW7bwVotpsLdBK0D8cw==}
 
+  '@types/stylis@4.2.7':
+    resolution: {integrity: sha512-VgDNokpBoKF+wrdvhAAfS55OMQpL6QRglwTwNC3kIgBrzZxA4WsFj+2eLfEA/uMUDzBcEhYmjSbwQakn/i3ajA==}
+
   '@types/ws@7.4.7':
     resolution: {integrity: sha512-JQbbmxZTZehdc2iszGKs5oC3NFnjeay7mtAWrdt7qNtAVK0g19muApzAy4bm9byz79xa2ZnO/BOBC2R8RC5Lww==}
 
@@ -3169,6 +3201,10 @@ packages:
 
   css.escape@1.5.1:
     resolution: {integrity: sha512-YUifsXXuknHlUsmlgyY0PKzgPOr7/FjCePfHNt0jxm83wHZi44VDMQ7/fGNkjY3/jV1MC+1CmZbaHzugyeRtpg==}
+
+  cssjanus@2.3.1:
+    resolution: {integrity: sha512-gWZQ/S0tthU2KCc55C5zbjxQN0XPK1sT0qufCqwCNUauGIsPDOfdBMBWosP+Kd4wf2A2Nxm/z6JAP6yNGnS7QQ==}
+    engines: {node: '>=10.0.0'}
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
@@ -4983,6 +5019,9 @@ packages:
 
   stylis@4.2.0:
     resolution: {integrity: sha512-Orov6g6BB1sDfYgzWfTHDOxamtX1bE/zo104Dh9e6fqJ3PooipYyfJ0pUmrZO2wAvO8YbEyeFrkV91XTsGMSrw==}
+
+  stylis@4.4.0:
+    resolution: {integrity: sha512-5Z9ZpRzfuH6l/UAvCPAPUo3665Nk2wLaZU3x+TLHKVzIz33+sbJqbtrYoC3KD4/uVOr2Zp+L0LySezP9OHV9yA==}
 
   supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}
@@ -7060,6 +7099,12 @@ snapshots:
       '@emotion/react': 11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
 
+  '@mui/stylis-plugin-rtl@9.6.0(stylis@4.4.0)':
+    dependencies:
+      '@babel/runtime': 8.1.8
+      cssjanus: 2.3.1
+      stylis: 4.4.0
+
   '@mui/system@9.6.0(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@babel/runtime': 8.1.8
@@ -7806,6 +7851,8 @@ snapshots:
 
   '@types/source-map@0.5.2': {}
 
+  '@types/stylis@4.2.7': {}
+
   '@types/ws@7.4.7':
     dependencies:
       '@types/node': 26.6.12
@@ -8195,6 +8242,8 @@ snapshots:
       which: 2.0.2
 
   css.escape@1.5.1: {}
+
+  cssjanus@2.3.1: {}
 
   csstype@3.2.4: {}
 
@@ -10372,6 +10421,8 @@ snapshots:
     optional: true
 
   stylis@4.2.0: {}
+
+  stylis@4.4.0: {}
 
   supports-color@5.5.0:
     dependencies:

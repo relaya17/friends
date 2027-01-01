@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   evaluateContentAccess,
+  getAgeGroupForBirthDate,
   isValidChildControlProfile,
   isValidParentalControlSettings,
   type ChildControlProfile,
@@ -151,6 +152,18 @@ describe("Parental controls", () => {
     });
   });
 
+  it("blocks access instead of assuming missing daily usage is zero", () => {
+    expect(
+      evaluateContentAccess({
+        ...request,
+        minutesUsedToday: null
+      })
+    ).toEqual({
+      allowed: false,
+      reason: "daily-usage-unavailable"
+    });
+  });
+
   it("allows access exactly up to the daily limit", () => {
     expect(
       evaluateContentAccess({
@@ -162,6 +175,18 @@ describe("Parental controls", () => {
       allowed: true,
       reason: "approved"
     });
+  });
+
+  it("derives supported age groups from valid birth dates", () => {
+    const today = new Date("2026-06-15T12:00:00.000Z");
+
+    expect(getAgeGroupForBirthDate("2025-06-16", today)).toBe("0-1");
+    expect(getAgeGroupForBirthDate("2025-06-15", today)).toBe("1-2");
+    expect(getAgeGroupForBirthDate("2024-06-14", today)).toBe("2-3");
+    expect(getAgeGroupForBirthDate("2023-06-15", today)).toBeNull();
+    expect(getAgeGroupForBirthDate("2026-06-16", today)).toBeNull();
+    expect(getAgeGroupForBirthDate("2025-02-30", today)).toBeNull();
+    expect(getAgeGroupForBirthDate(null, today)).toBeNull();
   });
 
   it("rejects requests with invalid duration", () => {

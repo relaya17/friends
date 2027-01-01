@@ -1,7 +1,8 @@
 export type TextDirection = "ltr" | "rtl";
+export type SupportedLocaleCode = "en" | "he" | "ar";
 
 export interface LocaleDefinition {
-  readonly code: string;
+  readonly code: SupportedLocaleCode;
   readonly name: string;
   readonly direction: TextDirection;
 }
@@ -14,12 +15,12 @@ export interface TranslationCatalog {
   readonly messages: MessageDictionary;
 }
 
-export const DEFAULT_LOCALE = "en";
+export const DEFAULT_LOCALE: SupportedLocaleCode = "en";
 
 export const supportedLocales: readonly LocaleDefinition[] = [
   { code: "en", name: "English", direction: "ltr" },
-  { code: "he", name: "׳¢׳‘׳¨׳™׳×", direction: "rtl" },
-  { code: "ar", name: "״§„״¹״±״¨״©", direction: "rtl" }
+  { code: "he", name: "עברית", direction: "rtl" },
+  { code: "ar", name: "العربية", direction: "rtl" }
 ];
 
 export function isValidLocaleCode(code: string): boolean {
@@ -50,7 +51,9 @@ export function normalizeLocale(locale: string): string {
     : `${language}-${region.toUpperCase()}`;
 }
 
-export function isSupportedLocale(locale: string): boolean {
+export function isSupportedLocale(
+  locale: string
+): locale is SupportedLocaleCode {
   let normalized: string;
 
   try {
@@ -78,7 +81,7 @@ export function resolveDirection(locale: string): TextDirection {
 export function resolveLocale(
   requestedLocale: string,
   fallbackLocale = DEFAULT_LOCALE
-): string {
+): SupportedLocaleCode {
   const requested = normalizeLocale(requestedLocale);
   const fallback = normalizeLocale(fallbackLocale);
 

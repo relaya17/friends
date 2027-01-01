@@ -1,4 +1,4 @@
-import { initializeApp, getApps } from "firebase/app";
+import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
@@ -11,14 +11,16 @@ const firebaseConfig = {
 };
 
 const missing = Object.entries(firebaseConfig)
-  .filter(([, value]) => !value)
+  .filter(([, value]) => !value?.trim())
   .map(([key]) => key);
 
 if (missing.length > 0) {
   throw new Error(`Missing Firebase configuration: ${missing.join(", ")}`);
 }
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const app = getApps().some(({ name }) => name === "[DEFAULT]")
+  ? getApp()
+  : initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export default app;

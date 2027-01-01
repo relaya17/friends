@@ -24,7 +24,7 @@ export interface ContentAccessRequest {
   readonly contentAgeGroups: readonly AgeGroup[];
   readonly contentPublished: boolean;
   readonly requestedDurationMinutes: number;
-  readonly minutesUsedToday: number;
+  readonly minutesUsedToday: number | null;
 }
 
 export type ContentAccessDecision =
@@ -39,6 +39,7 @@ export type ContentAccessDecision =
         | "age-mismatch"
         | "content-type-not-allowed"
         | "invalid-duration"
+        | "daily-usage-unavailable"
         | "daily-limit-reached"
         | "child-settings-mismatch";
     };
@@ -72,6 +73,54 @@ export function isValidParentalControlSettings(
         type === "learning-activity"
     )
   );
+}
+
+export function getAgeGroupForBirthDate(
+  birthDate: string | null | undefined,
+  today = new Date()
+): AgeGroup | null {
+  if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
+    return null;
+  }
+
+  const dateParts = birthDate.split("-");
+  const year = Number(dateParts[0]);
+  const month = Number(dateParts[1]);
+  const day = Number(dateParts[2]);
+  const birth = new Date(Date.UTC(year, month - 1, day));
+  const current = new Date(Date.UTC(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+    today.getUTCDate()
+  ));
+
+  if (
+    birth.getUTCFullYear() !== year ||
+    birth.getUTCMonth() !== month - 1 ||
+    birth.getUTCDate() !== day ||
+    birth > current
+  ) {
+    return null;
+  }
+
+  let ageInMonths =
+    (current.getUTCFullYear() - year) * 12 +
+    current.getUTCMonth() -
+    (month - 1);
+
+  if (current.getUTCDate() < day) {
+    ageInMonths -= 1;
+  }
+
+  if (ageInMonths < 0 || ageInMonths >= 36) {
+    return null;
+  }
+
+  if (ageInMonths < 12) {
+    return "0-1";
+  }
+
+  return ageInMonths < 24 ? "1-2" : "2-3";
 }
 
 export function evaluateContentAccess(
@@ -125,10 +174,16 @@ export function evaluateContentAccess(
 
   if (
     !Number.isFinite(requestedDurationMinutes) ||
-    !Number.isFinite(minutesUsedToday) ||
-    requestedDurationMinutes <= 0 ||
-    minutesUsedToday < 0
+    requestedDurationMinutes <= 0
   ) {
+    return { allowed: false, reason: "invalid-duration" };
+  }
+
+  if (minutesUsedToday === null) {
+    return { allowed: false, reason: "daily-usage-unavailable" };
+  }
+
+  if (!Number.isFinite(minutesUsedToday) || minutesUsedToday < 0) {
     return { allowed: false, reason: "invalid-duration" };
   }
 
