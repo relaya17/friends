@@ -26,6 +26,10 @@ function getFirebaseAuth() {
   return getAuth(app);
 }
 
+export function getFirebaseAdminAuth() {
+  return getFirebaseAuth();
+}
+
 export async function verifyFirebaseToken(
   token: string
 ): Promise<DecodedIdToken> {

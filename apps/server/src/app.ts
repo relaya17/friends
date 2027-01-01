@@ -6,9 +6,11 @@ import { errorHandler } from "./middleware/error-handler.js";
 import { authRouter } from "./routes/auth.js";
 import { familiesRouter } from "./routes/families.js";
 import { parentalControlsRouter } from "./routes/parental-controls.js";
+import { adminRouter } from "./routes/admin.js";
 
 export const app: Express = express();
 
+app.use("/api/v1/admin", adminRouter);
 app.disable("x-powered-by");
 app.use(requestIdMiddleware);
 app.use(securityHeaders);

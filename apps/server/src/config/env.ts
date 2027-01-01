@@ -17,12 +17,17 @@ const envSchema = z.object({
       ? "0.0.0.0"
       : "127.0.0.1"
   ),
-  PORT: z.coerce.number().int().positive().default(3001),
+    PORT: z.coerce.number().int().positive().default(3001),
   DATABASE_URL: z.string().url().optional(),
   FIREBASE_PROJECT_ID: z.string().optional(),
+  ADMIN_EMAILS: z.string().default("").transform((value) =>
+    value
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean)
+  ),
   FIREBASE_SERVICE_ACCOUNT_JSON: z.string().optional().transform((value, context) => {
     if (!value) return undefined;
-
     let parsedJson: unknown;
     try {
       parsedJson = JSON.parse(value);
