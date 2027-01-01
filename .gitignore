@@ -16,3 +16,5 @@ coverage/
 *.responsive-backup
 
 *.backup-*
+.vercel
+.env*
