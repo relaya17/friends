@@ -1,5 +1,5 @@
-{
-  "buildCommand": "pnpm --filter @friends/web build",
+﻿{
+  "buildCommand": "pnpm run build",
   "outputDirectory": "apps/web/dist",
   "installCommand": "pnpm install --frozen-lockfile"
 }

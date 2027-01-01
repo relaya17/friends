@@ -1,4 +1,4 @@
-{
+﻿{
     "name":  "friends",
     "version":  "0.1.0",
     "private":  true,
@@ -9,8 +9,8 @@
                     "pnpm":  "\u003e=10.28.0"
                 },
     "scripts":  {
-                    "build":  "pnpm --filter @friends/web run build",
-                    "typecheck":  "pnpm --filter @friends/server run typecheck \u0026\u0026 pnpm --filter @friends/web run typecheck",
+                    "build":  "pnpm --filter @friends/web run build \u0026\u0026 pnpm --filter @friends/parents run build \u0026\u0026 node scripts/build-parents.mjs",
+                    "typecheck":  "pnpm --filter @friends/server run typecheck \u0026\u0026 pnpm --filter @friends/web run typecheck \u0026\u0026 pnpm --filter @friends/parents run typecheck",
                     "check:env":  "node scripts/check-env.mjs",
                     "test":  "vitest run",
                     "test:watch":  "vitest",
