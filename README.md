@@ -40,12 +40,15 @@ Before launch:
   and data-handling details.
 - Configure the production domain and canonical URL, then set the absolute
   Open Graph image URL for the approved social-sharing image. Configure
-  crawl/indexing rules, sitemap, and favicon.
+  crawl/indexing rules and sitemap.
 - Run the full release checks and verify the deployed site, forms, and all
   language/direction variants on supported devices.
 
 Writing a policy or passing a build does not prove that the corresponding
 product controls or legal requirements are implemented.
+
+The web app includes Shosha favicon, touch, and PWA icon assets under
+`apps/web/public`.
 
 ## Architecture
 
