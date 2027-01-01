@@ -20,7 +20,7 @@ export default function SiteFooter({ copy }: { readonly copy: HomeCopy }) {
         >
           <Box sx={{ gridColumn: { xs: "1 / -1", md: "auto" } }}>
             <Typography sx={{ fontSize: 32, fontWeight: 900, letterSpacing: 1.5 }}>
-              FRIENDS<span aria-hidden="true" style={{ color: "#F5A65B" }}>.</span>
+              {copy.brandName}
             </Typography>
             <Typography sx={{ mt: 2, color: "#C8C0D3", maxWidth: 330, lineHeight: 1.8 }}>
               {copy.footerText}

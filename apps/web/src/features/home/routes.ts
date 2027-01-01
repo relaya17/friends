@@ -51,7 +51,7 @@ export function getHomeCategory(category: HomeCategoryKey) {
   const definition = homeCategories.find((item) => item.key === category);
 
   if (!definition) {
-    throw new Error(`Unknown FRIENDS category route: ${category}`);
+    throw new Error(`Unknown Shosha category route: ${category}`);
   }
 
   return definition;

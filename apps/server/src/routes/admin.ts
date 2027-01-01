@@ -36,6 +36,6 @@ adminRouter.get("/me", authenticate, requireAdmin, async (request, response) => 
 adminRouter.get("/dashboard", authenticate, requireAdmin, (_request, response) => {
   response.json({
     status: "available",
-    message: "FRIENDS Admin API is connected"
+    message: "Shosha Admin API is connected"
   });
 });

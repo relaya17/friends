@@ -9,7 +9,7 @@ export const healthHandler: RequestHandler = async (_request, response) => {
 
   response.status(healthy ? 200 : 503).json({
     status: healthy ? "ok" : "degraded",
-    service: "FRIENDS API",
+    service: "Shosha API",
     version: "v1",
     database,
     timestamp: new Date().toISOString()

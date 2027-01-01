@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "friends-mobile-scaffold",
-    "slug": "friends-mobile-scaffold",
+    "name": "Shosha",
+    "slug": "shosha",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "friendsmobilescaffold",
+    "scheme": "shosha",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true

@@ -24,12 +24,12 @@ type SiteHeaderProps = {
   readonly onOpenAuth: () => void;
 };
 
-function BrandLogo() {
+function BrandLogo({ name }: { readonly name: string }) {
   return (
     <Typography
       component="a"
       href={`#${homeAnchors.home}`}
-      aria-label="שושה"
+      aria-label={name}
       sx={{
         display: "inline-flex",
         alignItems: "center",
@@ -46,7 +46,7 @@ function BrandLogo() {
         transition: "transform 180ms ease"
       }}
     >
-      שושה
+      {name}
 
     </Typography>
   );
@@ -84,7 +84,7 @@ export default function SiteHeader({
             gap: { xs: 1, sm: 2 }
           }}
         >
-          <BrandLogo />
+          <BrandLogo name={copy.brandName} />
 
           <Box
             component="nav"
@@ -161,7 +161,7 @@ export default function SiteHeader({
             direction="row"
             sx={{ justifyContent: "space-between", alignItems: "center" }}
           >
-            <BrandLogo />
+            <BrandLogo name={copy.brandName} />
             <IconButton
               aria-label={copy.closeLabel}
               onClick={closeMenu}

@@ -5,7 +5,7 @@ import {
   resolveSiteRoute
 } from "./routes";
 
-describe("FRIENDS site routes", () => {
+describe("Shosha site routes", () => {
   it("opens a category page for every category link", () => {
     for (const { key, href } of homeCategories) {
       expect(isHomeCategoryKey(key)).toBe(true);

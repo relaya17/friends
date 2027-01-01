@@ -2,6 +2,7 @@ import type { SupportedLocaleCode } from "@friends/localization";
 import type { HomeCategoryKey, HomeNavigationKey } from "./routes";
 
 export interface HomeCopy {
+  readonly brandName: string;
   readonly nav: Readonly<Record<HomeNavigationKey, string>>;
   readonly navigationLabel: string;
   readonly skipToContent: string;
@@ -51,6 +52,7 @@ export interface HomeCopy {
 
 export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> = {
   en: {
+    brandName: "Shosha",
     nav: {
       home: "Home",
       music: "Music",
@@ -61,8 +63,8 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     },
     navigationLabel: "Main navigation",
     skipToContent: "Skip to main content",
-    backHome: "Back to FRIENDS home",
-    categoryKicker: "A FRIENDS world for ages 0–3",
+    backHome: "Back to Shosha home",
+    categoryKicker: "A Shosha world for ages 0–3",
     categoryComingTitle: "More little adventures are on the way",
     categoryComingText:
       "We are preparing age-appropriate songs, stories, videos and activities for this section.",
@@ -92,7 +94,7 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     discover: "Discover",
     whyTitle: "A happy place to grow and explore",
     whyText:
-      "FRIENDS brings music, imagination and discovery together in one welcoming place for little ones and their families.",
+      "Shosha brings music, imagination and discovery together in one welcoming place for little ones and their families.",
     features: [
       { icon: "👶", title: "Made for ages 0–3", description: "Content designed around the earliest years." },
       { icon: "👨‍👩‍👧‍👦", title: "Parent-centered", description: "Parents manage accounts and child profiles." },
@@ -101,20 +103,21 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     ],
     parentTitle: "Their little world. Your peace of mind.",
     parentText:
-      "Parents are at the heart of FRIENDS. Manage your family experience and discover content together.",
+      "Parents are at the heart of Shosha. Manage your family experience and discover content together.",
     parentButton: "Explore the parents' area",
     ctaTitle: "Let the little adventures begin.",
-    ctaText: "Come discover the world of FRIENDS.",
-    ctaButton: "Explore FRIENDS",
+    ctaText: "Come discover the world of Shosha.",
+    ctaButton: "Explore Shosha",
     footerText: "A world of music, stories and joy for little ones.",
     footerExplore: "Explore",
     footerFamily: "For families",
-    footerAbout: "About FRIENDS",
+    footerAbout: "About Shosha",
     footerSafety: "Safety & Privacy",
     footerParents: "Parents",
-    footerCopyright: "© 2026 FRIENDS. All rights reserved."
+    footerCopyright: "© 2027 Shosha. All rights reserved."
   },
   he: {
+    brandName: "שושה",
     nav: {
       home: "בית",
       music: "מוזיקה",
@@ -125,8 +128,8 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     },
     navigationLabel: "ניווט ראשי",
     skipToContent: "דילוג לתוכן הראשי",
-    backHome: "חזרה לעמוד הבית של FRIENDS",
-    categoryKicker: "עולם FRIENDS לגילאי 0–3",
+    backHome: "חזרה לעמוד הבית של שושה",
+    categoryKicker: "העולם של שושה לגילאי 0–3",
     categoryComingTitle: "עוד הרפתקאות קטנות בדרך",
     categoryComingText:
       "אנחנו מכינים לאזור הזה שירים, סיפורים, סרטונים ופעילויות המותאמים לגיל.",
@@ -156,7 +159,7 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     discover: "לגלות",
     whyTitle: "מקום שמח לגדול ולגלות",
     whyText:
-      "FRIENDS מחברת מוזיקה, דמיון וגילוי במקום אחד, עבור הקטנטנים והמשפחות שלהם.",
+      "שושה מחברת מוזיקה, דמיון וגילוי במקום אחד, עבור הקטנטנים והמשפחות שלהם.",
     features: [
       { icon: "👶", title: "מותאם לגילאי 0–3", description: "תוכן שנוצר מתוך מחשבה על שנות החיים הראשונות." },
       { icon: "👨‍👩‍👧‍👦", title: "ההורים במרכז", description: "ההורים מנהלים את החשבון ואת פרופילי הילדים." },
@@ -165,20 +168,21 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     ],
     parentTitle: "העולם הקטן שלהם. השקט הנפשי שלכם.",
     parentText:
-      "ההורים נמצאים בלב FRIENDS. מנהלים את חוויית המשפחה ומגלים יחד תכנים.",
+      "ההורים נמצאים בלב שושה. מנהלים את חוויית המשפחה ומגלים יחד תכנים.",
     parentButton: "לאזור ההורים",
     ctaTitle: "בואו נתחיל הרפתקה קטנה.",
-    ctaText: "בואו לגלות את העולם של FRIENDS.",
-    ctaButton: "גלו את FRIENDS",
+    ctaText: "בואו לגלות את העולם של שושה.",
+    ctaButton: "גלו את שושה",
     footerText: "עולם של מוזיקה, סיפורים ושמחה לקטנטנים.",
     footerExplore: "לגלות",
     footerFamily: "למשפחות",
-    footerAbout: "על FRIENDS",
+    footerAbout: "על שושה",
     footerSafety: "בטיחות ופרטיות",
     footerParents: "להורים",
-    footerCopyright: "© 2026 FRIENDS. כל הזכויות שמורות."
+    footerCopyright: "© 2027 שושה. כל הזכויות שמורות."
   },
   ar: {
+    brandName: "شوشا",
     nav: {
       home: "الرئيسية",
       music: "الموسيقى",
@@ -189,8 +193,8 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     },
     navigationLabel: "التنقل الرئيسي",
     skipToContent: "تخطي إلى المحتوى الرئيسي",
-    backHome: "العودة إلى الصفحة الرئيسية لـ FRIENDS",
-    categoryKicker: "عالم FRIENDS للأعمار من 0 إلى 3",
+    backHome: "العودة إلى الصفحة الرئيسية لشوشا",
+    categoryKicker: "عالم شوشا للأعمار من 0 إلى 3",
     categoryComingTitle: "المزيد من المغامرات الصغيرة قريبًا",
     categoryComingText:
       "نحن نجهّز لهذا القسم أغاني وقصصًا وفيديوهات وأنشطة مناسبة للعمر.",
@@ -220,7 +224,7 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     discover: "اكتشفوا",
     whyTitle: "مكان سعيد للنمو والاكتشاف",
     whyText:
-      "يجمع FRIENDS الموسيقى والخيال والاكتشاف في مكان مرح للصغار وعائلاتهم.",
+      "تجمع شوشا الموسيقى والخيال والاكتشاف في مكان مرح للصغار وعائلاتهم.",
     features: [
       { icon: "👶", title: "للأعمار من 0 إلى 3", description: "محتوى يراعي سنوات الطفولة الأولى." },
       { icon: "👨‍👩‍👧‍👦", title: "الأهل في المقام الأول", description: "يدير الأهل الحسابات وملفات الأطفال." },
@@ -229,17 +233,17 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
     ],
     parentTitle: "عالمهم الصغير. وراحة بالكم.",
     parentText:
-      "الأهل في قلب FRIENDS. أداروا تجربة عائلتكم واكتشفوا المحتوى معًا.",
+      "الأهل في قلب شوشا. أداروا تجربة عائلتكم واكتشفوا المحتوى معًا.",
     parentButton: "منطقة الأهل",
     ctaTitle: "لنبدأ المغامرات الصغيرة.",
-    ctaText: "تعالوا لاكتشاف عالم FRIENDS.",
-    ctaButton: "اكتشفوا FRIENDS",
+    ctaText: "تعالوا لاكتشاف عالم شوشا.",
+    ctaButton: "اكتشفوا شوشا",
     footerText: "عالم من الموسيقى والقصص والفرح للصغار.",
     footerExplore: "اكتشفوا",
     footerFamily: "للعائلات",
-    footerAbout: "عن FRIENDS",
+    footerAbout: "عن شوشا",
     footerSafety: "السلامة والخصوصية",
     footerParents: "الأهل",
-    footerCopyright: "© 2026 FRIENDS. جميع الحقوق محفوظة."
+    footerCopyright: "© 2027 شوشا. جميع الحقوق محفوظة."
   }
 };

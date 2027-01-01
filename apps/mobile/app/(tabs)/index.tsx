@@ -29,7 +29,7 @@ export default function HomeScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <Text style={styles.logo}>FRIENDS ✨</Text>
+          <Text style={styles.logo}>שושה ✨</Text>
           <Text style={styles.age}>עולם קטן לגילאי 0–3</Text>
         </View>
 
@@ -78,7 +78,7 @@ export default function HomeScreen() {
         <View style={styles.footer}>
           <Text style={styles.footerEmoji}>💛</Text>
           <Text style={styles.footerText}>לומדים, משחקים וגדלים ביחד</Text>
-          <Text style={styles.footerBrand}>FRIENDS</Text>
+          <Text style={styles.footerBrand}>שושה</Text>
         </View>
       </ScrollView>
     </View>

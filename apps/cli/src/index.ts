@@ -10,7 +10,7 @@ const root = resolve(currentDirectory, "../../..");
 
 function printHelp(): void {
   console.log(`
-FRIENDS CLI
+SHOSHA CLI
 
 Commands:
   help       Show available commands
@@ -32,7 +32,7 @@ function printStatus(): void {
     ["Config package", "packages/config/package.json"]
   ] as const;
 
-  console.log("FRIENDS project status");
+  console.log("SHOSHA project status");
   console.log("----------------------");
 
   for (const [label, relativePath] of checks) {
@@ -44,7 +44,7 @@ function printStatus(): void {
 }
 
 function runDoctor(): void {
-  console.log("FRIENDS environment doctor");
+  console.log("SHOSHA environment doctor");
   console.log("--------------------------");
 
   const nodeVersion = process.versions.node;

@@ -262,7 +262,7 @@ export default function App() {
   const panel = (
     <Box sx={{ p: 2, width: 250 }}>
       <Typography variant="h5" sx={{ fontWeight: 900, p: 2 }} color="primary">
-        FRIENDS.
+        שושה
       </Typography>
       <Typography color="text.secondary" sx={{ px: 2, mb: 2 }}>
         ניהול פרופילים, גבולות והתאמות
@@ -300,7 +300,7 @@ export default function App() {
             >
               ☰
             </IconButton>
-            <Typography sx={{ fontWeight: 900 }} color="primary">FRIENDS.</Typography>
+            <Typography sx={{ fontWeight: 900 }} color="primary">שושה</Typography>
           </Stack>
           <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
             <Typography variant="body2">{user.email}</Typography>
@@ -335,7 +335,7 @@ export default function App() {
             {title}
           </Typography>
           <Typography color="text.secondary" sx={{ mb: 3 }}>
-            הגדרות וניהול עבור סביבת הלמידה והמשחק של FRIENDS.
+            הגדרות וניהול עבור סביבת הלמידה והמשחק של שושה.
           </Typography>
 
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
@@ -551,7 +551,7 @@ export default function App() {
 
               {section === "subscription" && (
                 <Card><CardContent>
-                  <Typography variant="h5" sx={{ fontWeight: 800 }}>מסלול FRIENDS</Typography>
+                  <Typography variant="h5" sx={{ fontWeight: 800 }}>מסלול שושה</Typography>
                   <Typography color="text.secondary" sx={{ mt: 1 }}>
                     פרטי המנוי יוצגו כאן לאחר חיבור מערכת התשלומים.
                   </Typography>

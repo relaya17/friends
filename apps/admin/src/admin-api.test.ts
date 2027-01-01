@@ -77,7 +77,7 @@ describe("Admin API client", () => {
       jsonResponse({
         status: "degraded",
         database: "unavailable",
-        service: "FRIENDS API",
+        service: "Shosha API",
         version: "v1",
         timestamp: "2027-01-01T00:00:00.000Z"
       }, 503)

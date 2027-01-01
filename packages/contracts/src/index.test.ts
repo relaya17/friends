@@ -34,12 +34,12 @@ describe("Shared contracts", () => {
   it("describes a healthy service", () => {
     const health = {
       status: "ok",
-      service: "FRIENDS API",
+      service: "Shosha API",
       timestamp: "2026-12-31T10:00:00.000Z"
     } satisfies HealthStatus;
 
     expect(health.status).toBe("ok");
-    expect(health.service).toBe("FRIENDS API");
+    expect(health.service).toBe("Shosha API");
   });
 
   it("describes request context", () => {

@@ -1,4 +1,4 @@
-# FRIENDS
+# שושה
 ## Master Architecture & Engineering Specification
 **גרסה:** 1.0.0  
 **סטטוס:** מפרט יסוד מאושר לתכנון  
@@ -12,7 +12,7 @@
 
 # 1. חזון המוצר
 
-Friends היא פלטפורמת בידור, מוזיקה ותוכן אינטראקטיבי לתינוקות ולפעוטות בגילאי 0–3.
+שושה היא פלטפורמת בידור, מוזיקה ותוכן אינטראקטיבי לתינוקות ולפעוטות בגילאי 0–3.
 
 הפלטפורמה תספק חוויה בטוחה, נגישה, איכותית ורב־לשונית, ותאפשר להורים לנהל את התוכן, הפרופילים והמנויים.
 
@@ -46,7 +46,7 @@ Friends היא פלטפורמת בידור, מוזיקה ותוכן אינטרא
 
 | נושא | החלטה |
 |---|---|
-| שם | Friends |
+| שם | שושה |
 | קהל יעד | גיל 0–3 |
 | Web | כן |
 | Android | כן |
@@ -71,7 +71,7 @@ Friends היא פלטפורמת בידור, מוזיקה ותוכן אינטרא
 
 # 3. ארכיטקטורה כללית
 
-Friends תיבנה כ־Monorepo עם Modular Monolith בשלב הראשון.
+שושה תיבנה כ־Monorepo עם Modular Monolith בשלב הראשון.
 
 המערכת תתוכנן עם גבולות ברורים בין מודולים, כך שניתן יהיה להפריד שירותים בעתיד ללא כתיבה מחדש של הליבה.
 
@@ -358,7 +358,7 @@ pnpm clean
 
 ---
 
-# 9. Friends CLI
+# 9. Shosha CLI
 
 ה־CLI יהיה מוצר עצמאי בתוך ה־Monorepo.
 
@@ -619,7 +619,7 @@ friends release verify
 - Audit Trail.
 - Sandbox Testing.
 
-לא נשמור פרטי כרטיס אשראי מלאים במערכת Friends.
+לא נשמור פרטי כרטיס אשראי מלאים במערכת שושה.
 
 פעולות כספיות רגישות לא יבוצעו על ידי סוכני AI באופן עצמאי.
 
@@ -809,7 +809,7 @@ Redis ישמש Cache, Sessions ו־Job Queue בהתאם לתכנון האבטח�
 
 ---
 
-# 22. Friends Admin
+# 22. Shosha Admin
 
 אפליקציית Admin עצמאית ונפרדת מבחינה לוגית והרשאתית.
 
@@ -835,7 +835,7 @@ Redis ישמש Cache, Sessions ו־Job Queue בהתאם לתכנון האבטח�
 
 ---
 
-# 23. Friends Control Center
+# 23. Shosha Control Center
 
 מרכז שליטה לתפעול המערכת.
 
@@ -858,7 +858,7 @@ Redis ישמש Cache, Sessions ו־Job Queue בהתאם לתכנון האבטח�
 
 ---
 
-# 24. Friends Quality Engine
+# 24. Shosha Quality Engine
 
 חבילת בדיקות מרכזית:
 
@@ -1133,7 +1133,7 @@ Redis ישמש Cache, Sessions ו־Job Queue בהתאם לתכנון האבטח�
 
 # 32. כללי מקור אמת
 
-מסמך זה הוא Master Specification של Friends.
+מסמך זה הוא Master Specification של Shosha.
 
 כללים:
 
@@ -1168,8 +1168,8 @@ Redis ישמש Cache, Sessions ו־Job Queue בהתאם לתכנון האבטח�
 
 ---
 
-# FRIENDS ENGINEERING PRINCIPLE
+# SHOSHA ENGINEERING PRINCIPLE
 
 **One Monorepo. One Source of Truth. One Command. Strict TypeScript. Controlled Automation. Verified Releases. Child Safety by Design.**
 
-Friends תיבנה כמערכת אחת, מתואמת, מאובטחת, רב־לשונית וניתנת להרחבה גלובלית.
+שושה תיבנה כמערכת אחת, מתואמת, מאובטחת, רב־לשונית וניתנת להרחבה גלובלית.

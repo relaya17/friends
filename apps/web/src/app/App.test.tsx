@@ -21,7 +21,7 @@ afterEach(() => {
   document.documentElement.dir = "";
 });
 
-describe("FRIENDS website", () => {
+describe("Shosha website", () => {
   it("renders the English homepage", () => {
     render(<App />);
 
@@ -35,10 +35,12 @@ describe("FRIENDS website", () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole("button", { name: "Change language" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "עברית" }));
 
     expect(
       screen.getByText("חיוכים גדולים לאוזניים קטנות.")
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "שושה" })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("he");
     expect(document.documentElement.dir).toBe("rtl");
   });
@@ -47,11 +49,14 @@ describe("FRIENDS website", () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole("button", { name: "Change language" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "עברית" }));
     fireEvent.click(screen.getByRole("button", { name: "שינוי שפה" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "العربية" }));
 
     expect(
       screen.getByText("ابتسامات كبيرة لآذان صغيرة.")
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "شوشا" })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("ar");
     expect(document.documentElement.dir).toBe("rtl");
   });
@@ -92,7 +97,7 @@ describe("FRIENDS website", () => {
     ).toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole("link", { name: "Back to FRIENDS home" })
+      screen.getByRole("link", { name: "Back to Shosha home" })
     );
 
     await waitFor(() => {

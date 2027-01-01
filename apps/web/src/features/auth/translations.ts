@@ -1,6 +1,7 @@
 import type { SupportedLocaleCode } from "@friends/localization";
 
 export interface AuthCopy {
+  readonly brandName: string;
   readonly title: string;
   readonly subtitle: string;
   readonly login: string;
@@ -32,7 +33,8 @@ export interface AuthCopy {
 
 export const authTranslations: Readonly<Record<SupportedLocaleCode, AuthCopy>> = {
   en: {
-    title: "Welcome to FRIENDS",
+    brandName: "Shosha",
+    title: "Welcome to Shosha",
     subtitle: "Your parents' personal area",
     login: "Sign in",
     register: "Create parent account",
@@ -61,7 +63,8 @@ export const authTranslations: Readonly<Record<SupportedLocaleCode, AuthCopy>> =
     close: "Close"
   },
   he: {
-    title: "ברוכים הבאים ל-FRIENDS",
+    brandName: "שושה",
+    title: "ברוכים הבאים לשושה",
     subtitle: "האזור האישי של ההורים",
     login: "התחברות",
     register: "יצירת חשבון הורים",
@@ -90,7 +93,8 @@ export const authTranslations: Readonly<Record<SupportedLocaleCode, AuthCopy>> =
     close: "סגירה"
   },
   ar: {
-    title: "مرحبًا بكم في FRIENDS",
+    brandName: "شوشا",
+    title: "مرحبًا بكم في شوشا",
     subtitle: "المنطقة الشخصية للأهل",
     login: "تسجيل الدخول",
     register: "إنشاء حساب للأهل",

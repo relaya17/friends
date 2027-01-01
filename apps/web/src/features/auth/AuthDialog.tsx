@@ -136,7 +136,7 @@ export default function AuthDialog({
         <Stack spacing={2.5}>
           <Box sx={{ textAlign: "center" }}>
             <Typography sx={{ color: "#7156B5", fontSize: 27, fontWeight: 900 }}>
-              FRIENDS<span aria-hidden="true" style={{ color: "#F5A65B" }}>.</span>
+              {copy.brandName}
             </Typography>
             <Typography
               id="auth-dialog-title"

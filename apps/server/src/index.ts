@@ -3,7 +3,7 @@ import { env } from "./config/env.js";
 import { closeDatabase } from "./db/client.js";
 
 const server = app.listen(env.PORT, env.HOST, () => {
-  console.log(`FRIENDS API listening on http://${env.HOST}:${env.PORT}`);
+  console.log(`Shosha API listening on http://${env.HOST}:${env.PORT}`);
 });
 
 let shuttingDown = false;
@@ -12,7 +12,7 @@ async function shutdown(signal: string): Promise<void> {
   if (shuttingDown) return;
   shuttingDown = true;
 
-  console.log(`${signal} received. Shutting down FRIENDS API.`);
+  console.log(`${signal} received. Shutting down Shosha API.`);
 
   server.close(async (error: Error | undefined) => {
     try {

@@ -145,7 +145,7 @@ async function request(
   });
 }
 
-describe("FRIENDS API HTTP routes", () => {
+describe("Shosha API HTTP routes", () => {
   it.each(["not_configured", "unavailable"] as const)(
     "reports database state %s as unhealthy",
     async (databaseHealth) => {

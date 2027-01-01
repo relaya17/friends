@@ -150,7 +150,7 @@ function SignInScreen({
           <Stack spacing={2.5}>
             <Box sx={{ textAlign: "center" }}>
               <Typography variant="h4" sx={{ fontWeight: 900, color: "#7156B5" }}>
-                FRIENDS
+                שושה
               </Typography>
               <Typography variant="h6" sx={{ mt: 1, fontWeight: 800 }}>
                 כניסה מאובטחת למרכז הניהול
@@ -465,7 +465,7 @@ export default function App() {
       >
         <Toolbar sx={{ minHeight: 72 }}>
           <Typography variant="h5" sx={{ fontWeight: 900 }} color="#7156B5">
-            FRIENDS
+            שושה
           </Typography>
           <Typography sx={{ mx: 2, color: "#9188A2" }}>|</Typography>
           <Typography sx={{ fontWeight: 700 }}>מרכז הניהול</Typography>
@@ -532,7 +532,7 @@ export default function App() {
         <Box sx={{ mt: "auto", p: 2 }}>
           <Divider sx={{ mb: 2 }} />
           <Typography variant="caption" color="text.secondary">
-            FRIENDS Admin · גרסת פיתוח
+            שושה · גרסת פיתוח
           </Typography>
         </Box>
       </Drawer>
@@ -547,7 +547,7 @@ export default function App() {
               📊 לוח בקרה
             </Typography>
             <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-              תמונת מצב מאומתת של חיבורי FRIENDS.
+              תמונת מצב מאומתת של חיבורי שושה.
             </Typography>
           </Box>
           <Chip label="הרשאת מנהל אומתה" color="success" />

@@ -1,11 +1,11 @@
-# FRIENDS Dependency Map
+# Shosha Dependency Map
 
 Status: DRAFT FOR REVIEW
 
 ## 1. Architectural Principles
 
-- FRIENDS uses one pnpm monorepo.
-- FRIENDS uses one central server with a Modular Monolith architecture.
+- Shosha uses one pnpm monorepo.
+- Shosha uses one central server with a Modular Monolith architecture.
 - Domain modules are independently developed and tested.
 - Production integration remains centrally governed.
 - Circular dependencies are prohibited.

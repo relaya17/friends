@@ -90,7 +90,7 @@ export default function AuthScreen() {
       ? "יצירת חשבון הורה"
       : mode === "reset"
         ? "איפוס סיסמה"
-        : "ברוכים הבאים ל-FRIENDS";
+        : "ברוכים הבאים לשושה";
 
   return (
     <Box
@@ -113,7 +113,7 @@ export default function AuthScreen() {
                   color="primary"
                   sx={{ fontWeight: 900 }}
                 >
-                  FRIENDS.
+                  שושה
                 </Typography>
                 <Typography variant="h5" sx={{ fontWeight: 800, mt: 2 }}>
                   {title}
