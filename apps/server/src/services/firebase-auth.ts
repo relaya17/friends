@@ -1,4 +1,9 @@
-import { applicationDefault, getApps, initializeApp } from "firebase-admin/app";
+import {
+  applicationDefault,
+  cert,
+  getApps,
+  initializeApp
+} from "firebase-admin/app";
 import { getAuth, type DecodedIdToken } from "firebase-admin/auth";
 import { env } from "../config/env.js";
 
@@ -12,7 +17,9 @@ function getFirebaseAuth() {
   );
 
   const app = existing ?? initializeApp({
-    credential: applicationDefault(),
+    credential: env.FIREBASE_SERVICE_ACCOUNT_JSON
+      ? cert(env.FIREBASE_SERVICE_ACCOUNT_JSON)
+      : applicationDefault(),
     projectId: env.FIREBASE_PROJECT_ID
   });
 
