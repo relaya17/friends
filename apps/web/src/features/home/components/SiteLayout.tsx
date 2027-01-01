@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from "react";
+﻿import type { PropsWithChildren } from "react";
 import { Box } from "@mui/material";
 import type {
   SupportedLocaleCode,
@@ -28,10 +28,12 @@ export default function SiteLayout({
     <Box
       dir={direction}
       sx={{
-        width: "calc(100% - 24px)",
-        maxWidth: "1600px",
+        width: "calc(100% - 40px)",
+        maxWidth: "1280px",
         marginInline: "auto",
         boxSizing: "border-box",
+        borderRadius: { xs: 0, md: 4 },
+        overflow: "hidden",
         minHeight: "100vh",
         color: "#302B42",
         bgcolor: "#FFFCF8",

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import {
   Box,
   Button,
@@ -24,6 +24,33 @@ type SiteHeaderProps = {
   readonly onOpenAuth: () => void;
 };
 
+function BrandLogo() {
+  return (
+    <Typography
+      component="a"
+      href={`#${homeAnchors.home}`}
+      aria-label="שושה"
+      sx={{
+        display: "inline-flex",
+        alignItems: "center",
+        minHeight: 48,
+        textDecoration: "none",
+        color: "#7156B5",
+        fontFamily: '"Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif',
+        fontSize: { xs: 30, sm: 38 },
+        fontWeight: 1000,
+        letterSpacing: "-1.8px",
+        lineHeight: 1,
+        textShadow: "2px 3px 0 rgba(245,166,91,0.18)",
+        "&:hover": { transform: "rotate(-2deg)" },
+        transition: "transform 180ms ease"
+      }}
+    >
+      שושה
+
+    </Typography>
+  );
+}
 export default function SiteHeader({
   copy,
   direction,
@@ -37,11 +64,12 @@ export default function SiteHeader({
   return (
     <Box
       component="header"
+      dir={direction}
       sx={{
         position: "sticky",
         top: 0,
         zIndex: 20,
-        bgcolor: "rgba(255,252,248,0.94)",
+        bgcolor: "rgba(255,252,248,0.96)",
         backdropFilter: "blur(14px)",
         borderBottom: "1px solid #F0EAF2"
       }}
@@ -56,23 +84,7 @@ export default function SiteHeader({
             gap: { xs: 1, sm: 2 }
           }}
         >
-          <Typography
-            component="a"
-            href={`#${homeAnchors.home}`}
-            aria-label="FRIENDS"
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              minHeight: 44,
-              textDecoration: "none",
-              color: "#7156B5",
-              fontSize: { xs: 24, sm: 30 },
-              fontWeight: 900,
-              letterSpacing: 1.5
-            }}
-          >
-            FRIENDS<span aria-hidden="true" style={{ color: "#F5A65B" }}>.</span>
-          </Typography>
+          <BrandLogo />
 
           <Box
             component="nav"
@@ -149,9 +161,7 @@ export default function SiteHeader({
             direction="row"
             sx={{ justifyContent: "space-between", alignItems: "center" }}
           >
-            <Typography sx={{ fontWeight: 900, color: "#7156B5", fontSize: 24 }}>
-              FRIENDS
-            </Typography>
+            <BrandLogo />
             <IconButton
               aria-label={copy.closeLabel}
               onClick={closeMenu}
