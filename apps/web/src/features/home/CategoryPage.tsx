@@ -48,7 +48,7 @@ export default function CategoryPage({
       onLocaleChange={onLocaleChange}
       onOpenAuth={onOpenAuth}
     >
-      <main>
+      <main id="main-content" tabIndex={-1} style={{ scrollMarginTop: 88 }}>
         <Box
           component="section"
           aria-labelledby="category-page-title"
@@ -101,7 +101,7 @@ export default function CategoryPage({
                     mt: 3,
                     fontSize: { xs: 17, md: 20 },
                     lineHeight: 1.8,
-                    color: "#746D80",
+                    color: "#6D6578",
                     maxWidth: 560,
                     mx: { xs: "auto", md: 0 }
                   }}
@@ -180,7 +180,7 @@ export default function CategoryPage({
                     mt: 1.5,
                     mx: "auto",
                     maxWidth: 650,
-                    color: "#81798C",
+                    color: "#6D6578",
                     lineHeight: 1.8
                   }}
                 >
@@ -237,7 +237,7 @@ export default function CategoryPage({
                         <Typography component="h3" sx={{ mt: 1, fontWeight: 800, color: "#403653" }}>
                           {relatedCopy.title}
                         </Typography>
-                        <Typography sx={{ mt: 1, color: "#827A8D", lineHeight: 1.7 }}>
+                        <Typography sx={{ mt: 1, color: "#6D6578", lineHeight: 1.7 }}>
                           {relatedCopy.description}
                         </Typography>
                         <Button

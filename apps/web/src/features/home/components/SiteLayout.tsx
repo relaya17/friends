@@ -33,12 +33,32 @@ export default function SiteLayout({
         marginInline: "auto",
         boxSizing: "border-box",
         minHeight: "100vh",
-        overflowX: "clip",
         color: "#302B42",
         bgcolor: "#FFFCF8",
         fontFamily: "Arial, sans-serif"
       }}
     >
+      <Box
+        component="a"
+        href="#main-content"
+        sx={{
+          position: "fixed",
+          top: 8,
+          insetInlineStart: 8,
+          zIndex: 30,
+          transform: "translateY(calc(-100% - 16px))",
+          borderRadius: 2,
+          bgcolor: "#FFFFFF",
+          color: "#342B4C",
+          px: 2,
+          py: 1.5,
+          fontWeight: 700,
+          textDecoration: "none",
+          "&:focus": { transform: "translateY(0)" }
+        }}
+      >
+        {copy.skipToContent}
+      </Box>
       <SiteHeader
         copy={copy}
         direction={direction}

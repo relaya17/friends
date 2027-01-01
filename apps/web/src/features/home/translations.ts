@@ -4,6 +4,7 @@ import type { HomeCategoryKey, HomeNavigationKey } from "./routes";
 export interface HomeCopy {
   readonly nav: Readonly<Record<HomeNavigationKey, string>>;
   readonly navigationLabel: string;
+  readonly skipToContent: string;
   readonly backHome: string;
   readonly categoryKicker: string;
   readonly categoryComingTitle: string;
@@ -59,6 +60,7 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
       sleep: "Sleep"
     },
     navigationLabel: "Main navigation",
+    skipToContent: "Skip to main content",
     backHome: "Back to FRIENDS home",
     categoryKicker: "A FRIENDS world for ages 0–3",
     categoryComingTitle: "More little adventures are on the way",
@@ -122,6 +124,7 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
       sleep: "שינה"
     },
     navigationLabel: "ניווט ראשי",
+    skipToContent: "דילוג לתוכן הראשי",
     backHome: "חזרה לעמוד הבית של FRIENDS",
     categoryKicker: "עולם FRIENDS לגילאי 0–3",
     categoryComingTitle: "עוד הרפתקאות קטנות בדרך",
@@ -185,6 +188,7 @@ export const homeTranslations: Readonly<Record<SupportedLocaleCode, HomeCopy>> =
       sleep: "النوم"
     },
     navigationLabel: "التنقل الرئيسي",
+    skipToContent: "تخطي إلى المحتوى الرئيسي",
     backHome: "العودة إلى الصفحة الرئيسية لـ FRIENDS",
     categoryKicker: "عالم FRIENDS للأعمار من 0 إلى 3",
     categoryComingTitle: "المزيد من المغامرات الصغيرة قريبًا",

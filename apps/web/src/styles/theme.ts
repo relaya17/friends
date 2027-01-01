@@ -19,13 +19,28 @@ export function createFriendsTheme(direction: TextDirection) {
     components: {
       MuiCssBaseline: {
         styleOverrides: {
-          "html, body, #root": {
-            scrollbarWidth: "none",
-            msOverflowStyle: "none"
+          "*:focus-visible": {
+            outline: "3px solid currentColor",
+            outlineOffset: "3px"
           },
-          "html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar": {
-            display: "none"
+          "@media (prefers-reduced-motion: reduce)": {
+            "*, *::before, *::after": {
+              scrollBehavior: "auto !important",
+              animationDuration: "0.01ms !important",
+              animationIterationCount: "1 !important",
+              transitionDuration: "0.01ms !important"
+            }
           }
+        }
+      },
+      MuiButton: {
+        styleOverrides: {
+          root: { minHeight: 44 }
+        }
+      },
+      MuiIconButton: {
+        styleOverrides: {
+          root: { minHeight: 44, minWidth: 44 }
         }
       }
     }

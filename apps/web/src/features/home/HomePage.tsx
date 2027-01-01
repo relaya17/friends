@@ -30,7 +30,7 @@ export default function HomePage({
       onLocaleChange={onLocaleChange}
       onOpenAuth={onOpenAuth}
     >
-      <main>
+      <main id="main-content" tabIndex={-1} style={{ scrollMarginTop: 88 }}>
         <HeroSection copy={copy} />
         <HomeContent copy={copy} />
       </main>

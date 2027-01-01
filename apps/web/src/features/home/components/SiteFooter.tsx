@@ -38,6 +38,10 @@ export default function SiteFooter({ copy }: { readonly copy: HomeCopy }) {
                   component="a"
                   href={href}
                   sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    minHeight: 44,
+                    minWidth: 44,
                     color: "#C8C0D3",
                     textDecoration: "none",
                     fontSize: 14,
@@ -61,6 +65,10 @@ export default function SiteFooter({ copy }: { readonly copy: HomeCopy }) {
                   component="a"
                   href={`#${homeAnchors.parents}`}
                   sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    minHeight: 44,
+                    minWidth: 44,
                     color: "#C8C0D3",
                     textDecoration: "none",
                     fontSize: 14

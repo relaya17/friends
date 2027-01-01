@@ -115,7 +115,7 @@ export default function TapDiscoverGame({
             >
               {copy.gameTitle}
             </Typography>
-            <Typography sx={{ mt: 1, color: "#746D80", lineHeight: 1.7 }}>
+            <Typography sx={{ mt: 1, color: "#6D6578", lineHeight: 1.7 }}>
               {copy.gameIntro}
             </Typography>
           </Box>

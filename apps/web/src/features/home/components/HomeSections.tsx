@@ -29,7 +29,7 @@ export function ExploreSection({ copy }: { readonly copy: HomeCopy }) {
         >
           {copy.exploreTitle}
         </Typography>
-        <Typography sx={{ mt: 1.5, color: "#81798C", fontSize: 17 }}>
+        <Typography sx={{ mt: 1.5, color: "#6D6578", fontSize: 17 }}>
           {copy.exploreText}
         </Typography>
       </Box>
@@ -78,7 +78,7 @@ export function ExploreSection({ copy }: { readonly copy: HomeCopy }) {
                 >
                   {category.title}
                 </Typography>
-                <Typography sx={{ mt: 1, color: "#827A8D", lineHeight: 1.7 }}>
+                <Typography sx={{ mt: 1, color: "#6D6578", lineHeight: 1.7 }}>
                   {category.description}
                 </Typography>
                 <Button
@@ -112,7 +112,7 @@ export function BenefitsSection({ copy }: { readonly copy: HomeCopy }) {
         >
           {copy.whyTitle}
         </Typography>
-        <Typography sx={{ mt: 2, color: "#81798C", lineHeight: 1.8, fontSize: 17 }}>
+        <Typography sx={{ mt: 2, color: "#6D6578", lineHeight: 1.8, fontSize: 17 }}>
           {copy.whyText}
         </Typography>
       </Box>
@@ -141,7 +141,7 @@ export function BenefitsSection({ copy }: { readonly copy: HomeCopy }) {
             <Typography component="h3" sx={{ mt: 1.5, fontWeight: 800, color: "#403653" }}>
               {feature.title}
             </Typography>
-            <Typography sx={{ mt: 1, fontSize: 14, color: "#827A8D", lineHeight: 1.7 }}>
+            <Typography sx={{ mt: 1, fontSize: 14, color: "#6D6578", lineHeight: 1.7 }}>
               {feature.description}
             </Typography>
           </Box>
@@ -177,7 +177,7 @@ export function ParentsSection({ copy }: { readonly copy: HomeCopy }) {
         >
           {copy.parentTitle}
         </Typography>
-        <Typography sx={{ mt: 2, color: "#71687F", maxWidth: 650, lineHeight: 1.8 }}>
+        <Typography sx={{ mt: 2, color: "#6D6578", maxWidth: 650, lineHeight: 1.8 }}>
           {copy.parentText}
         </Typography>
       </Box>
@@ -214,7 +214,7 @@ export function CallToActionSection({ copy }: { readonly copy: HomeCopy }) {
       >
         {copy.ctaTitle}
       </Typography>
-      <Typography sx={{ mt: 2, color: "#81798C", fontSize: 18 }}>
+      <Typography sx={{ mt: 2, color: "#6D6578", fontSize: 18 }}>
         {copy.ctaText}
       </Typography>
       <Button

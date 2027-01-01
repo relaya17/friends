@@ -152,7 +152,7 @@ export default function GameExperience({
       >
         <Typography
           id="games-experience-title"
-          component="h1"
+          component="h2"
           sx={{
             color: "#342B4C",
             fontSize: { xs: 30, sm: 42, md: 50 },
@@ -167,7 +167,7 @@ export default function GameExperience({
             mt: 1.5,
             mx: "auto",
             maxWidth: 720,
-            color: "#746D80",
+            color: "#6D6578",
             fontSize: { xs: 16, md: 18 },
             lineHeight: 1.8,
             textAlign: "center"

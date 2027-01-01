@@ -53,7 +53,7 @@ export default function SiteHeader({
             alignItems: "center",
             justifyContent: "space-between",
             minHeight: 78,
-            gap: 2
+            gap: { xs: 1, sm: 2 }
           }}
         >
           <Typography
@@ -61,9 +61,12 @@ export default function SiteHeader({
             href={`#${homeAnchors.home}`}
             aria-label="FRIENDS"
             sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: 44,
               textDecoration: "none",
               color: "#7156B5",
-              fontSize: 30,
+              fontSize: { xs: 24, sm: 30 },
               fontWeight: 900,
               letterSpacing: 1.5
             }}
@@ -74,7 +77,7 @@ export default function SiteHeader({
           <Box
             component="nav"
             aria-label={copy.navigationLabel}
-            sx={{ display: { xs: "none", md: "block" } }}
+            sx={{ display: { xs: "none", lg: "block" } }}
           >
             <Stack direction="row" spacing={3}>
               {primaryNavigation.map(({ key, href }) => (
@@ -83,6 +86,10 @@ export default function SiteHeader({
                   component="a"
                   href={href}
                   sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    minHeight: 44,
+                    minWidth: 44,
                     color: "#514A61",
                     textDecoration: "none",
                     fontWeight: 600,
@@ -117,10 +124,10 @@ export default function SiteHeader({
             </Button>
             <IconButton
               aria-label={copy.menuLabel}
-              aria-controls="mobile-home-navigation"
+              aria-controls={mobileOpen ? "mobile-home-navigation" : undefined}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}
-              sx={{ display: { xs: "inline-flex", md: "none" } }}
+              sx={{ display: { xs: "inline-flex", lg: "none" } }}
             >
               <span aria-hidden="true" style={{ fontSize: 25 }}>☰</span>
             </IconButton>

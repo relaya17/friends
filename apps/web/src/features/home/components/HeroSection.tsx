@@ -56,7 +56,7 @@ export default function HeroSection({ copy }: { readonly copy: HomeCopy }) {
                   mt: 3,
                   fontSize: { xs: 17, md: 19 },
                   lineHeight: 1.8,
-                  color: "#746D80",
+                  color: "#6D6578",
                   maxWidth: 540,
                   mx: { xs: "auto", md: 0 }
                 }}
@@ -81,7 +81,7 @@ export default function HeroSection({ copy }: { readonly copy: HomeCopy }) {
                   {copy.explore} <span aria-hidden="true">✨</span>
                 </Button>
               </Stack>
-              <Typography sx={{ mt: 3, color: "#9B92A7", fontSize: 13 }}>
+              <Typography sx={{ mt: 3, color: "#6D6578", fontSize: 13 }}>
                 {copy.heroTrustline}
               </Typography>
             </Box>
