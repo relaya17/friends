@@ -81,6 +81,12 @@ export default function GameExperience({
       .then((loadedChildren) => {
         if (active) {
           setChildren(loadedChildren);
+          if (loadedChildren.length === 1) {
+            const [onlyChild] = loadedChildren;
+            if (onlyChild) {
+              setSelectedChildId(onlyChild.id);
+            }
+          }
           setChildrenState("loaded");
         }
       })
@@ -211,7 +217,12 @@ export default function GameExperience({
               {childrenState === "loaded" && children.length === 0 && (
                 <Alert severity="info">{copy.noChildren}</Alert>
               )}
-              {childrenState === "loaded" && children.length > 0 && (
+              {childrenState === "loaded" && children.length === 1 && (
+                <Typography color="text.secondary">
+                  {copy.selectedChild}: {children[0]?.displayName}
+                </Typography>
+              )}
+              {childrenState === "loaded" && children.length > 1 && (
                 <TextField
                   select
                   fullWidth
@@ -243,7 +254,7 @@ export default function GameExperience({
                   {copy.loadError}
                 </Alert>
               )}
-              {!selectedChild && childrenState === "loaded" && children.length > 0 && (
+              {!selectedChild && childrenState === "loaded" && children.length > 1 && (
                 <Typography color="text.secondary" sx={{ mt: 2 }}>
                   {copy.chooseChild}
                 </Typography>

@@ -9,6 +9,7 @@ export interface GameExperienceCopy {
   readonly loading: string;
   readonly loadError: string;
   readonly childLabel: string;
+  readonly selectedChild: string;
   readonly childPlaceholder: string;
   readonly noChildren: string;
   readonly chooseChild: string;
@@ -50,8 +51,10 @@ export const gameExperienceTranslations: Readonly<
     loadError: "We could not verify the parent account or load its profiles.",
     childLabel: "Choose a child profile",
     childPlaceholder: "Select a child",
-    noChildren: "No child profiles were found for this parent account.",
+    noChildren:
+      "No child profile exists yet. Create a child profile in the parent area before playing.",
     chooseChild: "Choose a profile to check its game permissions.",
+    selectedChild: "Selected child profile",
     inactiveChild: "This profile is inactive, so games are unavailable.",
     ageUnavailable:
       "A valid birth date is needed to check whether this game fits the child’s age.",
@@ -89,8 +92,10 @@ export const gameExperienceTranslations: Readonly<
     loadError: "לא ניתן לאמת את חשבון ההורה או לטעון את הפרופילים.",
     childLabel: "בחירת פרופיל ילד",
     childPlaceholder: "בחירת ילד/ה",
-    noChildren: "לא נמצאו פרופילי ילדים בחשבון ההורה.",
+    noChildren:
+      "עדיין אין פרופיל ילד. יש ליצור פרופיל באזור ההורים לפני המשחק.",
     chooseChild: "יש לבחור פרופיל כדי לבדוק את הרשאות המשחק.",
+    selectedChild: "פרופיל הילד שנבחר",
     inactiveChild: "הפרופיל אינו פעיל, ולכן המשחקים אינם זמינים.",
     ageUnavailable: "נדרש תאריך לידה תקין כדי לבדוק התאמה לגיל.",
     settingsUnavailable: "הגדרות בקרת ההורים אינן זמינות, ולכן המשחק חסום.",
@@ -126,8 +131,10 @@ export const gameExperienceTranslations: Readonly<
     loadError: "تعذر التحقق من حساب الأهل أو تحميل ملفاته.",
     childLabel: "اختيار ملف الطفل",
     childPlaceholder: "اختاروا طفلًا",
-    noChildren: "لم يتم العثور على ملفات أطفال لهذا الحساب.",
+    noChildren:
+      "لا يوجد ملف طفل بعد. أنشئوا ملفًا في منطقة الأهل قبل اللعب.",
     chooseChild: "اختاروا ملفًا للتحقق من أذونات اللعبة.",
+    selectedChild: "ملف الطفل المحدد",
     inactiveChild: "هذا الملف غير نشط، لذا الألعاب غير متاحة.",
     ageUnavailable: "نحتاج إلى تاريخ ميلاد صحيح للتحقق من ملاءمة العمر.",
     settingsUnavailable: "إعدادات الأهل غير متاحة، لذا اللعبة محظورة.",
